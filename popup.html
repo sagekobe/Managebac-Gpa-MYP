@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      width: 320px;
+      background: #f5f6fa;
+      color: #222;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      color: white;
+      padding: 14px 16px 12px;
+    }
+    .header h1 { font-size: 14px; font-weight: 700; }
+    .header p  { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+    .section {
+      padding: 12px 14px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #666;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* 标签行 */
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+    .label-row .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .label-name {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+    }
+    .label-row label {
+      font-size: 11px;
+      color: #888;
+    }
+    .label-row input[type=number] {
+      width: 54px;
+      padding: 3px 6px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+      background: #fafafa;
+    }
+    .label-row input[type=number]:focus {
+      outline: none;
+      border-color: #3949ab;
+      background: white;
+    }
+    .label-row .del-btn {
+      background: none;
+      border: none;
+      color: #ccc;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .label-row .del-btn:hover { color: #e53935; }
+
+    /* 新增标签 */
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .add-row input[type=text] {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1.5px dashed #bbb;
+      border-radius: 8px;
+      font-size: 12px;
+      background: white;
+    }
+    .add-row input[type=text]:focus {
+      outline: none;
+      border-color: #3949ab;
+    }
+    .add-row input[type=number] {
+      width: 60px;
+      padding: 6px 8px;
+      border: 1.5px dashed #bbb;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: center;
+      background: white;
+    }
+    .add-btn {
+      padding: 6px 12px;
+      background: #3949ab;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .add-btn:hover { background: #1a237e; }
+
+    /* 换算方式 */
+    .convert-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+    }
+    .convert-row label { font-size: 12px; flex: 1; color: #444; }
+    .convert-row select {
+      padding: 4px 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      background: white;
+    }
+
+    /* 底部按钮 */
+    .footer {
+      padding: 10px 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .save-btn {
+      flex: 1;
+      padding: 9px;
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn:hover { opacity: 0.9; }
+    .reset-btn {
+      padding: 9px 14px;
+      background: white;
+      color: #666;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: #999; color: #333; }
+
+    .toast {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      font-size: 12px;
+      padding: 7px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+
+    .tip {
+      font-size: 10px;
+      color: #aaa;
+      padding: 0 14px 10px;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 0 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 GPA 权重配置</h1>
+  <p>为每种作业标签设置权重比例</p>
+</div>
+
+<div class="section">
+  <div class="section-title">作业标签 &amp; 权重</div>
+  <div id="label-list"></div>
+
+  <div class="add-row">
+    <input type="text" id="new-label" placeholder="标签名（如：家庭作业）" />
+    <input type="number" id="new-weight" placeholder="权重" value="1" min="0" step="0.1" />
+    <button class="add-btn" id="add-btn">＋ 添加</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="section-title">换算方式</div>
+  <div class="convert-row">
+    <label>不同满分如何换算</label>
+    <select id="convert-mode">
+      <option value="percent">统一换算为百分比</option>
+      <option value="raw">直接用原始分</option>
+    </select>
+  </div>
+</div>
+
+<p class="tip">
+  💡 权重示例：家庭作业=1、测验=2、考试=3，则加权平均 = (作业×1 + 测验×2 + 考试×3) ÷ (1+2+3)<br>
+  未配置的标签默认权重为 1。
+</p>
+
+<div class="footer">
+  <button class="reset-btn" id="reset-btn">重置</button>
+  <button class="save-btn" id="save-btn">💾 保存并应用</button>
+</div>
+
+<div class="toast" id="toast">✅ 已保存！刷新成绩页生效</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

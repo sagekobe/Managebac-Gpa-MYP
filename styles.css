@@ -1,0 +1,115 @@
+/* ManageBac GPA Calculator v4 */
+
+.mb-avg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #f0f4ff, #e8f5e9);
+  border: 1.5px solid #9fa8da;
+  border-radius: 20px;
+  padding: 4px 12px;
+  margin: 4px 0 4px 8px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  cursor: default;
+}
+
+.mb-avg-label {
+  font-size: 10px;
+  color: #666;
+  font-weight: 600;
+}
+
+.mb-avg-pct {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+.mb-avg-n {
+  font-size: 10px;
+  color: #999;
+  background: #e8eaf6;
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+
+/* 右下角全班汇总浮层 */
+#mb-summary-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  background: #fff;
+  border: 2px solid #3949ab;
+  border-radius: 16px;
+  padding: 16px 20px 12px;
+  box-shadow: 0 6px 24px rgba(57,73,171,0.18);
+  text-align: center;
+  min-width: 140px;
+  font-family: system-ui, sans-serif;
+}
+
+.mb-sum-title {
+  font-size: 11px;
+  color: #555;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.mb-sum-pct {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.mb-sum-range {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 3px;
+}
+
+.mb-sum-count {
+  font-size: 10px;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.mb-sum-weight {
+  font-size: 9px;
+  color: #bbb;
+  margin-top: 4px;
+  max-width: 130px;
+  line-height: 1.4;
+}
+
+#mb-close-btn {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #bbb;
+  line-height: 1;
+}
+#mb-close-btn:hover { color: #333; }
+
+/* 下载按钮 */
+#mb-download-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 0;
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+#mb-download-btn:hover { opacity: 0.88; }
